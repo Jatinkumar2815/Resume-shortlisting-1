@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume ATS Shortlister</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>AI Resume Shortlisting System</h1>
+
+<form id="uploadForm">
+
+    <label>Required Skills (comma separated)</label><br>
+    <input type="text" id="requiredSkills"
+           placeholder="java, spring boot, mysql" required>
+    <br><br>
+
+    <label>Minimum Experience (years)</label><br>
+    <input type="number" id="minimumExperience" required>
+    <br><br>
+
+    <label>Upload Resume(s)</label><br>
+    <input type="file" id="resume" multiple required>
+    <br><br>
+
+    <button type="submit">Shortlist Candidates</button>
+
+</form>
+
+<hr>
+
+<h2>Results</h2>
+<div id="results"></div>
+
+<script src="/script.js"></script>
+
+</body>
+</html>

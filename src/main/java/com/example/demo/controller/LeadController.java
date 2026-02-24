@@ -6,9 +6,11 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "*")   // ✅ prevents CORS issues
+@CrossOrigin(origins = "*")
 public class LeadController {
 
     private final ShortlistService shortlistService;
@@ -17,16 +19,21 @@ public class LeadController {
         this.shortlistService = shortlistService;
     }
 
-    @PostMapping(value = "/shortlist", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public RankedCandidate shortlist(
+    @PostMapping(value = "/shortlist",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public List<RankedCandidate> shortlist(
             @RequestParam("requiredSkills") String requiredSkills,
             @RequestParam("minimumExperience") int minimumExperience,
-            @RequestParam("resume") MultipartFile resume) throws Exception {
+            @RequestParam("resume") MultipartFile[] resume) {
 
-        if (resume == null || resume.isEmpty()) {
-            throw new RuntimeException("Resume file is missing or empty");
+        if (resume == null || resume.length == 0) {
+            throw new RuntimeException("No resumes uploaded");
         }
 
-        return shortlistService.rank(requiredSkills, minimumExperience, resume);
+        return shortlistService.rankMultiple(
+                requiredSkills,
+                minimumExperience,
+                resume
+        );
     }
 }
